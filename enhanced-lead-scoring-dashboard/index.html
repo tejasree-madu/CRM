@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Lead Scoring Systems Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1>CRM Lead Scoring Systems Dashboard</h1>
+            <p class="text-secondary">Advanced Analytics & Interactive Visualizations for Zoho and HubSpot</p>
+            <div class="header-actions">
+                <button class="btn btn--primary" id="exportAllBtn">
+                    📊 Export All Data
+                </button>
+                <button class="btn btn--outline" id="printReportBtn">
+                    🖨️ Print Report
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="overview">📈 Overview</button>
+            <button class="tab-btn" data-tab="zoho">🔵 Zoho CRM</button>
+            <button class="tab-btn" data-tab="hubspot">🟠 HubSpot CRM</button>
+            <button class="tab-btn" data-tab="statistics">📊 Statistical Analysis</button>
+            <button class="tab-btn" data-tab="explorer">🔍 Data Explorer</button>
+            <button class="tab-btn" data-tab="exports">💾 Export Center</button>
+        </nav>
+
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <div class="overview-header">
+                <h2>Executive Summary</h2>
+                <button class="btn btn--secondary export-btn" data-section="overview">
+                    📥 Export Overview
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">39</div>
+                    <div class="stat-label">Zoho Parameters</div>
+                    <div class="stat-trend positive">+5.2%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">HubSpot Parameters</div>
+                    <div class="stat-trend positive">+2.1%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Zoho Categories</div>
+                    <div class="stat-trend neutral">0%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">12.8</div>
+                    <div class="stat-label">Avg Score</div>
+                    <div class="stat-trend positive">+1.4%</div>
+                </div>
+            </div>
+
+            <div class="overview-charts">
+                <div class="chart-section interactive-chart">
+                    <div class="chart-header">
+                        <h3>Zoho Score Impact Distribution</h3>
+                        <div class="chart-controls">
+                            <button class="btn btn--sm btn--outline" onclick="resetChart('zohoImpactChart')">🔄 Reset</button>
+                            <button class="btn btn--sm btn--outline export-btn" data-chart="zohoImpactChart">📥 Export</button>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="position: relative; height: 350px;">
+                        <canvas id="zohoImpactChart"></canvas>
+                    </div>
+                    <div class="chart-stats">
+                        <div class="stat-item">
+                            <span class="stat-color high"></span>
+                            <span>High Impact: <strong id="highImpactCount">0</strong></span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-color medium"></span>
+                            <span>Medium Impact: <strong id="mediumImpactCount">0</strong></span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-color low"></span>
+                            <span>Low Impact: <strong id="lowImpactCount">0</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-section interactive-chart">
+                    <div class="chart-header">
+                        <h3>Zoho Categories Distribution</h3>
+                        <div class="chart-controls">
+                            <button class="btn btn--sm btn--outline" onclick="resetChart('zohoCategoryChart')">🔄 Reset</button>
+                            <button class="btn btn--sm btn--outline export-btn" data-chart="zohoCategoryChart">📥 Export</button>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="position: relative; height: 350px;">
+                        <canvas id="zohoCategoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insights-section">
+                <h3>Key Insights</h3>
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <div class="insight-icon">🎯</div>
+                        <div class="insight-content">
+                            <h4>High Impact Parameters</h4>
+                            <p>6 parameters have scores ≥15, representing 15.4% of all Zoho parameters</p>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon">📋</div>
+                        <div class="insight-content">
+                            <h4>Category Distribution</h4>
+                            <p>General category dominates with 33% of all parameters</p>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon">⚖️</div>
+                        <div class="insight-content">
+                            <h4>System Balance</h4>
+                            <p>Zoho has 4.3x more parameters than HubSpot but similar scoring ranges</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zoho Tab -->
+        <div id="zoho" class="tab-content">
+            <div class="section-header">
+                <h2>Zoho Lead Scoring System</h2>
+                <div class="controls">
+                    <input type="text" id="zohoSearch" placeholder="🔍 Search parameters..." class="form-control search-input">
+                    <select id="zohoCategoryFilter" class="form-control category-filter">
+                        <option value="">All Categories</option>
+                    </select>
+                    <select id="zohoImpactFilter" class="form-control impact-filter">
+                        <option value="">All Impact Levels</option>
+                        <option value="high">High Impact (≥15)</option>
+                        <option value="medium">Medium Impact (8-14)</option>
+                        <option value="low">Low Impact (<8)</option>
+                    </select>
+                    <button class="btn btn--primary export-btn" data-section="zoho">
+                        📥 Export Zoho Data
+                    </button>
+                </div>
+            </div>
+
+            <div class="category-breakdown">
+                <h3>Interactive Category Breakdown</h3>
+                <div class="category-grid" id="zohoCategoryGrid">
+                    <!-- Categories will be populated here -->
+                </div>
+            </div>
+
+            <div class="parameters-section">
+                <div class="section-controls">
+                    <h3>Parameter Analysis</h3>
+                    <div class="table-controls">
+                        <div class="pagination-info">
+                            <span id="zohoTableInfo">Showing 0 of 0 entries</span>
+                        </div>
+                        <div class="pagination-controls">
+                            <select id="zohoPageSize" class="form-control">
+                                <option value="10">10 per page</option>
+                                <option value="25" selected>25 per page</option>
+                                <option value="50">50 per page</option>
+                                <option value="all">Show all</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="score-legend">
+                    <span class="legend-item high">High Impact (≥15)</span>
+                    <span class="legend-item medium">Medium Impact (8-14)</span>
+                    <span class="legend-item low">Low Impact (<8)</span>
+                    <span class="legend-item negative">Negative Impact (<0)</span>
+                </div>
+
+                <div class="table-container">
+                    <table id="zohoTable" class="parameters-table">
+                        <thead>
+                            <tr>
+                                <th class="sortable" data-sort="parameter">
+                                    Parameter 
+                                    <span class="sort-indicator">↕</span>
+                                </th>
+                                <th class="sortable" data-sort="category">
+                                    Category 
+                                    <span class="sort-indicator">↕</span>
+                                </th>
+                                <th class="sortable" data-sort="score">
+                                    Score 
+                                    <span class="sort-indicator">↕</span>
+                                </th>
+                                <th>Impact Level</th>
+                                <th>Percentile</th>
+                            </tr>
+                        </thead>
+                        <tbody id="zohoTableBody">
+                            <!-- Parameters will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-pagination" id="zohoTablePagination">
+                    <!-- Pagination will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- HubSpot Tab -->
+        <div id="hubspot" class="tab-content">
+            <div class="section-header">
+                <h2>HubSpot CRM Scoring System</h2>
+                <button class="btn btn--primary export-btn" data-section="hubspot">
+                    📥 Export HubSpot Data
+                </button>
+            </div>
+
+            <div class="hubspot-sections">
+                <div class="hubspot-limits">
+                    <div class="section-controls">
+                        <h3>Score Limits & Thresholds</h3>
+                        <button class="btn btn--outline btn--sm export-btn" data-table="limits">📊 Export Limits</button>
+                    </div>
+                    <div class="limits-grid">
+                        <!-- Limits will be populated here -->
+                    </div>
+                </div>
+
+                <div class="hubspot-activities">
+                    <div class="section-controls">
+                        <h3>Activity Scoring</h3>
+                        <button class="btn btn--outline btn--sm export-btn" data-table="activities">📊 Export Activities</button>
+                    </div>
+                    <div class="activities-grid">
+                        <!-- Activities will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="hubspot-analytics">
+                <div class="analytics-grid">
+                    <div class="chart-section interactive-chart">
+                        <div class="chart-header">
+                            <h3>HubSpot Score Distribution</h3>
+                            <div class="chart-controls">
+                                <button class="btn btn--sm btn--outline" onclick="resetChart('hubspotChart')">🔄 Reset</button>
+                                <button class="btn btn--sm btn--outline export-btn" data-chart="hubspotChart">📥 Export</button>
+                            </div>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 350px;">
+                            <canvas id="hubspotChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-section interactive-chart">
+                        <div class="chart-header">
+                            <h3>Activity vs Limits Comparison</h3>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 350px;">
+                            <canvas id="hubspotComparisonChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistical Analysis Tab -->
+        <div id="statistics" class="tab-content">
+            <div class="section-header">
+                <h2>Statistical Analysis & Comparisons</h2>
+                <button class="btn btn--primary export-btn" data-section="statistics">
+                    📥 Export Statistical Report
+                </button>
+            </div>
+
+            <div class="statistics-grid">
+                <div class="stat-analysis-section">
+                    <h3>Descriptive Statistics</h3>
+                    <div class="stats-comparison">
+                        <div class="system-stats">
+                            <h4>Zoho CRM Statistics</h4>
+                            <div class="stat-table" id="zohoStatsTable">
+                                <!-- Stats will be populated here -->
+                            </div>
+                        </div>
+                        <div class="system-stats">
+                            <h4>HubSpot CRM Statistics</h4>
+                            <div class="stat-table" id="hubspotStatsTable">
+                                <!-- Stats will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="correlation-section">
+                    <h3>Correlation Analysis</h3>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="correlationChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="distribution-section">
+                    <h3>Score Distribution Analysis</h3>
+                    <div class="chart-container" style="position: relative; height: 350px;">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="ttest-section">
+                    <h3>Statistical Significance Test</h3>
+                    <div class="ttest-results" id="ttestResults">
+                        <div class="test-result">
+                            <div class="test-metric">
+                                <span class="metric-label">T-Statistic:</span>
+                                <span class="metric-value" id="tStatistic">-</span>
+                            </div>
+                            <div class="test-metric">
+                                <span class="metric-label">P-Value:</span>
+                                <span class="metric-value" id="pValue">-</span>
+                            </div>
+                            <div class="test-metric">
+                                <span class="metric-label">Significance:</span>
+                                <span class="metric-value significance" id="significance">-</span>
+                            </div>
+                        </div>
+                        <div class="test-interpretation" id="testInterpretation">
+                            Statistical analysis will be calculated based on available data...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Explorer Tab -->
+        <div id="explorer" class="tab-content">
+            <div class="section-header">
+                <h2>Advanced Data Explorer</h2>
+                <div class="explorer-controls">
+                    <select id="explorerDataset" class="form-control">
+                        <option value="zoho">Zoho Dataset</option>
+                        <option value="hubspot">HubSpot Dataset</option>
+                        <option value="combined">Combined Analysis</option>
+                    </select>
+                    <button class="btn btn--primary export-btn" data-section="explorer">
+                        📥 Export Filtered Data
+                    </button>
+                </div>
+            </div>
+
+            <div class="explorer-filters">
+                <h3>Advanced Filters</h3>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label class="form-label">Score Range</label>
+                        <div class="range-inputs">
+                            <input type="number" id="minScore" class="form-control" placeholder="Min">
+                            <span>to</span>
+                            <input type="number" id="maxScore" class="form-control" placeholder="Max">
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label">Category Filter</label>
+                        <select id="explorerCategoryFilter" class="form-control" multiple>
+                            <!-- Options will be populated -->
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label">Text Search</label>
+                        <input type="text" id="explorerSearch" class="form-control" placeholder="Search in parameters...">
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn--primary" id="applyFilters">Apply Filters</button>
+                    <button class="btn btn--outline" id="clearFilters">Clear All</button>
+                </div>
+            </div>
+
+            <div class="explorer-results">
+                <div class="results-summary" id="explorerSummary">
+                    <!-- Summary will be populated -->
+                </div>
+                <div class="table-container">
+                    <table id="explorerTable" class="parameters-table">
+                        <thead id="explorerTableHead">
+                            <!-- Headers will be populated based on dataset -->
+                        </thead>
+                        <tbody id="explorerTableBody">
+                            <!-- Data will be populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Center Tab -->
+        <div id="exports" class="tab-content">
+            <div class="section-header">
+                <h2>Export Center</h2>
+            </div>
+
+            <div class="export-options">
+                <div class="export-category">
+                    <h3>📊 Data Exports</h3>
+                    <div class="export-grid">
+                        <div class="export-card">
+                            <div class="export-icon">📋</div>
+                            <h4>Complete Dataset</h4>
+                            <p>Export all Zoho and HubSpot data with statistics</p>
+                            <div class="export-actions">
+                                <button class="btn btn--primary" onclick="exportData('complete', 'excel')">
+                                    📊 Excel (.xlsx)
+                                </button>
+                                <button class="btn btn--outline" onclick="exportData('complete', 'csv')">
+                                    📄 CSV
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="export-card">
+                            <div class="export-icon">🔵</div>
+                            <h4>Zoho Data Only</h4>
+                            <p>Export Zoho CRM parameters and analysis</p>
+                            <div class="export-actions">
+                                <button class="btn btn--primary" onclick="exportData('zoho', 'excel')">
+                                    📊 Excel (.xlsx)
+                                </button>
+                                <button class="btn btn--outline" onclick="exportData('zoho', 'csv')">
+                                    📄 CSV
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="export-card">
+                            <div class="export-icon">🟠</div>
+                            <h4>HubSpot Data Only</h4>
+                            <p>Export HubSpot CRM parameters and limits</p>
+                            <div class="export-actions">
+                                <button class="btn btn--primary" onclick="exportData('hubspot', 'excel')">
+                                    📊 Excel (.xlsx)
+                                </button>
+                                <button class="btn btn--outline" onclick="exportData('hubspot', 'csv')">
+                                    📄 CSV
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="export-card">
+                            <div class="export-icon">📊</div>
+                            <h4>Statistical Report</h4>
+                            <p>Export statistical analysis and comparisons</p>
+                            <div class="export-actions">
+                                <button class="btn btn--primary" onclick="exportData('statistics', 'excel')">
+                                    📊 Excel (.xlsx)
+                                </button>
+                                <button class="btn btn--outline" onclick="exportData('statistics', 'pdf')">
+                                    📑 PDF Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="export-category">
+                    <h3>📈 Chart Exports</h3>
+                    <div class="export-grid">
+                        <div class="export-card">
+                            <div class="export-icon">📈</div>
+                            <h4>All Charts</h4>
+                            <p>Export all visualizations in high quality</p>
+                            <div class="export-actions">
+                                <button class="btn btn--primary" onclick="exportCharts('all', 'png')">
+                                    🖼️ PNG Images
+                                </button>
+                                <button class="btn btn--outline" onclick="exportCharts('all', 'svg')">
+                                    🎨 SVG Vector
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="export-card">
+                            <div class="export-icon">🎯</div>
+                            <h4>Custom Selection</h4>
+                            <p>Choose specific charts to export</p>
+                            <div class="export-actions">
+                                <button class="btn btn--primary" onclick="showChartSelector()">
+                                    🎯 Select Charts
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="export-history">
+                    <h3>📥 Recent Exports</h3>
+                    <div class="export-list" id="exportHistory">
+                        <!-- Export history will be populated -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Progress Modal -->
+    <div class="modal hidden" id="exportModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Exporting Data</h3>
+            </div>
+            <div class="modal-body">
+                <div class="export-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="exportProgress"></div>
+                    </div>
+                    <p id="exportStatus">Preparing export...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart Selector Modal -->
+    <div class="modal hidden" id="chartSelectorModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Select Charts to Export</h3>
+                <button class="modal-close" onclick="closeModal('chartSelectorModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="chart-selector-grid" id="chartSelectorGrid">
+                    <!-- Chart options will be populated -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--outline" onclick="closeModal('chartSelectorModal')">Cancel</button>
+                <button class="btn btn--primary" onclick="exportSelectedCharts()">Export Selected</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

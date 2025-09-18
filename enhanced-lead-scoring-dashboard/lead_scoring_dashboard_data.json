@@ -1,0 +1,295 @@
+{
+  "zoho_categories": [
+    {
+      "category": "General",
+      "parameter": "call attended in the last 20 days",
+      "score": 10.0
+    },
+    {
+      "category": "General",
+      "parameter": "call duration >900 sec",
+      "score": 20.0
+    },
+    {
+      "category": "General",
+      "parameter": "Key word is purchased",
+      "score": 20.0
+    },
+    {
+      "category": "General",
+      "parameter": "Registering for the webinar",
+      "score": 6.0
+    },
+    {
+      "category": "General",
+      "parameter": "Clicking on a Promotion ",
+      "score": 10.0
+    },
+    {
+      "category": "General",
+      "parameter": "incoming Business message",
+      "score": 10.0
+    },
+    {
+      "category": "General",
+      "parameter": "Baing in the IT industry",
+      "score": 7.0
+    },
+    {
+      "category": "General",
+      "parameter": "Being in the manufacturing industry",
+      "score": 4.0
+    },
+    {
+      "category": "General",
+      "parameter": "showstopper issues",
+      "score": 9.0
+    },
+    {
+      "category": "General",
+      "parameter": "positive feedback",
+      "score": 5.0
+    },
+    {
+      "category": "General",
+      "parameter": "Positive email sentiment",
+      "score": 10.0
+    },
+    {
+      "category": "General",
+      "parameter": "email intent is Query",
+      "score": 10.0
+    },
+    {
+      "category": "General",
+      "parameter": "email emotion is trust",
+      "score": 20.0
+    },
+    {
+      "category": "Lead scoring",
+      "parameter": "opening an email",
+      "score": 7.0
+    },
+    {
+      "category": "Lead scoring",
+      "parameter": "clicking an email link within the last 3 days",
+      "score": 15.0
+    },
+    {
+      "category": "Lead scoring",
+      "parameter": "direct message on twitter",
+      "score": 7.0
+    },
+    {
+      "category": "Lead scoring",
+      "parameter": "attending a training ",
+      "score": 10.0
+    },
+    {
+      "category": "Account scoring",
+      "parameter": "working in the clothing industry",
+      "score": 10.0
+    },
+    {
+      "category": "Account scoring",
+      "parameter": "working in the shoes and accessories industry",
+      "score": 5.0
+    },
+    {
+      "category": "Account scoring",
+      "parameter": "being an international brand",
+      "score": 10.0
+    },
+    {
+      "category": "Account scoring",
+      "parameter": "making a bulk purchase of raw material every month",
+      "score": 8.0
+    },
+    {
+      "category": "Account scoring",
+      "parameter": "annual turnover of more than US$100 million",
+      "score": 6.0
+    },
+    {
+      "category": "Contact scoring",
+      "parameter": "internet is complaint",
+      "score": 10.0
+    },
+    {
+      "category": "Contact scoring",
+      "parameter": "Keyword is \"disappointed\"",
+      "score": 5.0
+    },
+    {
+      "category": "Contact scoring",
+      "parameter": "Sentiment is Negative",
+      "score": 5.0
+    },
+    {
+      "category": "Contact scoring",
+      "parameter": "Each cometitor mention",
+      "score": 10.0
+    },
+    {
+      "category": "Contact scoring",
+      "parameter": "High value frequent purchases",
+      "score": 10.0
+    },
+    {
+      "category": "Contact scoring",
+      "parameter": "High value infrequent purchases",
+      "score": 6.0
+    },
+    {
+      "category": "Contact scoring",
+      "parameter": "Low value frequent purchases",
+      "score": 8.0
+    },
+    {
+      "category": "Contact scoring",
+      "parameter": "low value infrequent purchases",
+      "score": 3.0
+    },
+    {
+      "category": "Account scoring",
+      "parameter": "For B2B",
+      "score": 8.0
+    },
+    {
+      "category": "Account scoring",
+      "parameter": "B2C",
+      "score": 5.0
+    },
+    {
+      "category": "Account scoring",
+      "parameter": "If the industry type is IT",
+      "score": 9.0
+    },
+    {
+      "category": "Account scoring",
+      "parameter": "The industry type if Furnishing",
+      "score": 2.0
+    },
+    {
+      "category": "Scoring for mutiple customer touchpoints",
+      "parameter": "Clicking on a Promotion ",
+      "score": 10.0
+    },
+    {
+      "category": "Scoring for mutiple customer touchpoints",
+      "parameter": "opening an email",
+      "score": 5.0
+    },
+    {
+      "category": "Scoring for mutiple customer touchpoints",
+      "parameter": "email intent is not purchase",
+      "score": -10.0
+    },
+    {
+      "category": "Scoring for mutiple customer touchpoints",
+      "parameter": "Downloading an ebook",
+      "score": 10.0
+    },
+    {
+      "category": "Scoring for mutiple customer touchpoints",
+      "parameter": "Attending conference",
+      "score": 5.0
+    }
+  ],
+  "hubspot_data": [
+    {
+      "parameter": "overall score limit",
+      "score": 100.0
+    },
+    {
+      "parameter": "Engagement with sales group limit",
+      "score": 60.0
+    },
+    {
+      "parameter": "call started",
+      "score": 15.0
+    },
+    {
+      "parameter": "booked meeting",
+      "score": 10.0
+    },
+    {
+      "parameter": "completed meeting",
+      "score": 20.0
+    },
+    {
+      "parameter": "Engagement with marketing group limit",
+      "score": 40.0
+    },
+    {
+      "parameter": "CTA click",
+      "score": 6.0
+    },
+    {
+      "parameter": "marketing email open",
+      "score": 2.0
+    },
+    {
+      "parameter": "marketing email link click",
+      "score": 5.0
+    }
+  ],
+  "zoho_category_summary": {
+    "General": 13,
+    "Account scoring": 9,
+    "Contact scoring": 8,
+    "Scoring for mutiple customer touchpoints": 5,
+    "Lead scoring": 4
+  },
+  "zoho_score_ranges": {
+    "high_impact": 4,
+    "medium_impact": 18,
+    "low_impact": 17
+  },
+  "hubspot_score_ranges": {
+    "limits": [
+      {
+        "HubSpot CRM": "overall score limit",
+        "Ranking.1": 100.0
+      },
+      {
+        "HubSpot CRM": "Engagement with sales group limit",
+        "Ranking.1": 60.0
+      },
+      {
+        "HubSpot CRM": "Engagement with marketing group limit",
+        "Ranking.1": 40.0
+      }
+    ],
+    "activities": [
+      {
+        "HubSpot CRM": "call started",
+        "Ranking.1": 15.0
+      },
+      {
+        "HubSpot CRM": "booked meeting",
+        "Ranking.1": 10.0
+      },
+      {
+        "HubSpot CRM": "completed meeting",
+        "Ranking.1": 20.0
+      },
+      {
+        "HubSpot CRM": "CTA click",
+        "Ranking.1": 6.0
+      },
+      {
+        "HubSpot CRM": "marketing email open",
+        "Ranking.1": 2.0
+      },
+      {
+        "HubSpot CRM": "marketing email link click",
+        "Ranking.1": 5.0
+      }
+    ]
+  },
+  "total_parameters": {
+    "zoho": 39,
+    "hubspot": 9
+  }
+}
